@@ -37,3 +37,13 @@ def test_int16_pack_count_scaling_negative():
 def test_bool_from_bits():
     assert bool_from_bits([1, 0, 0]) is True
     assert bool_from_bits([0, 1]) is False
+
+
+def test_float32_swapped_words():
+    import math
+
+    for value in (123.456, -98.765, 0.0, 1.0):
+        for order in ("big", "little"):
+            r0, r1 = regs_from_float(value, byteorder=order)
+            assert math.isclose(float32_from_registers(r0, r1, order), value,
+                                rel_tol=1e-6, abs_tol=1e-6)
