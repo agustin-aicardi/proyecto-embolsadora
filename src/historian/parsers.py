@@ -49,7 +49,7 @@ def float32_from_registers(hi: int, lo: int, byteorder: str = "big") -> float:
         # little word order
         raw = (lo << 16) | hi
         b = raw.to_bytes(4, "big")
-        return struct.unpack("<f", b)[0]
+        return struct.unpack(">f", b)[0]
 
 
 def bool_from_bits(bits: Iterable[int]) -> bool:
